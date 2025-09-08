@@ -11,7 +11,6 @@ st.title('🌍 Cultural Pricing Communication Audit — Chapter 4 Alignment')
 st.caption('Audits price communication vs Hofstede-aligned preferences for FI, FR, DE, ES, US (from Chapter 4).')
 
 markets = ['Finland','France','Germany','Spain','United States']
-dimensions = ['PDI','IDV','UAI','MAS','LTO','IVR']
 
 tab1, tab2 = st.tabs(['Single URL audit', 'Two-site comparison'])
 
@@ -53,7 +52,7 @@ with tab1:
                 png = fig.to_image(format='png')
                 st.download_button('⬇ Download dimensions chart (PNG)', data=png, file_name='single_audit_dimensions.png', mime='image/png')
             except Exception:
-                st.info('PNG export requires kaleido (already in requirements).')
+                st.info('PNG export requires kaleido (included).')
 
             st.subheader('Signals detected (quick tags)')
             st.json(tags)
@@ -100,7 +99,7 @@ with tab2:
                 pnga = figb.to_image(format='png')
                 st.download_button('⬇ Download alignment bars (PNG)', data=pnga, file_name='comparison_overall.png', mime='image/png')
             except Exception:
-                st.info('PNG export needs kaleido (already in requirements).')
+                st.info('PNG export requires kaleido (included).')
 
             dim_df = pd.melt(
                 dfc, id_vars=['Market','URL','OverallAlignment'],

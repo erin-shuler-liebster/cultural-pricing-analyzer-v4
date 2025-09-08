@@ -5,7 +5,7 @@ def fetch_text(url: str, timeout: int = 20) -> str:
     hdrs = {'User-Agent': 'Mozilla/5.0 (cultural-pricing-audit)'}
     r = requests.get(url, headers=hdrs, timeout=timeout)
     r.raise_for_status()
-    # Prefer html5lib (listed in requirements). Fallback to built-in if needed.
+    # Prefer html5lib (in requirements). Fallback to built-in parser if needed.
     try:
         soup = BeautifulSoup(r.text, 'html5lib')
     except Exception:

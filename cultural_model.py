@@ -1,6 +1,6 @@
 from typing import Dict, Tuple
 
-# Heuristic keyword banks tied to Chapter 4 patterns
+# Heuristic keyword banks tied to Chapter 4 patterns / hypotheses
 KEYS = {
   'LTO_pos': ['warranty','year','annual','lifetime','total cost','investment','long-term','future-proof','payback'],
   'LTO_neg': ['now','today','instantly','flash sale','limited time','24 hours only','hurry','ends soon','cancel anytime'],
@@ -58,7 +58,7 @@ def narrative(scores: Dict[str, float], market: str) -> str:
     s = {k: round(v, 2) for k,v in scores.items()}
     if market == 'Germany':
         return (f"Germany: high LTO/UAI — emphasize investment framing and dense specifications/certifications. "
-                f"Scores {s} indicate whether to add more long-horizon value proof and returns/security detail.")
+                f"Scores {s} indicate whether to add long-horizon value proof and returns/security detail.")
     if market == 'France':
         return (f"France: very high UAI with higher PDI tolerance — clarity and structured tiers can be legitimate if transparent. "
                 f"Scores {s} suggest whether trust scaffolding and status cues are sufficient without exclusion.")
